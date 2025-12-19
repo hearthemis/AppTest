@@ -10,7 +10,7 @@ import java.net.InetAddress;
 import java.net.SocketException;
 
 public class ClientUDP implements Runnable {
-    private static final String SERVER_IP = "192.168.1.126"; // Adresse du serveur
+    private static final String SERVER_IP = "10.117.127.122"; // Adresse du serveur
     private static final int PORT = 3333;
 
     private DatagramSocket socket;
