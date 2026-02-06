@@ -10,28 +10,27 @@ import java.net.InetAddress;
 import java.net.SocketException;
 
 public class ClientUDP implements Runnable {
-    private static final String SERVER_IP = "10.117.127.122"; // Adresse du serveur
+    private static final String SERVER_IP = "10.194.23.83"; // Adresse du serveur
     private static final int PORT = 3333;
 
     private DatagramSocket socket;
     private ReseauListener listener;
     private boolean running = true;
 
-    // --- CORRECTION MAJEURE : On ajoute un constructeur ---
     // Ce constructeur s'exécute immédiatement lors de la création de l'objet
     // et garantit que le socket est prêt avant toute autre opération.
     public ClientUDP() {
         try {
-            // On initialise le socket ici, une seule fois.
+            // Initialisation du socket ici, une seule fois
             socket = new DatagramSocket();
         } catch (SocketException e) {
-            // Si le socket ne peut pas être créé, c'est une erreur critique.
+            // Si le socket ne peut pas être créé, renvoie erreur critique.
             // On logue l'erreur pour le débogage.
             Log.e("UDP", "CRITICAL: Failed to create DatagramSocket", e);
             e.printStackTrace();
         }
     }
-    // --- FIN DE LA CORRECTION ---
+
 
 
     public void setListener(ReseauListener listener) {
@@ -65,7 +64,7 @@ public class ClientUDP implements Runnable {
         }
     }
 
-
+    // Ajout des cas de requête pour le serveur
     // 1. Inscription
     public void inscription(String login, String password) {
         envoyerMessage(login + ", INSCRIPTION, " + password);
@@ -82,8 +81,8 @@ public class ClientUDP implements Runnable {
     }
 
     // 4. Ajouter un ami
-    public void demanderAmi(String monLogin, String amiEmail) {
-        envoyerMessage(monLogin + ", DEMANDE_AMI, " + amiEmail);
+    public void demanderAmi(String monLogin, String amiUsername) {
+        envoyerMessage(monLogin + ", DEMANDE_AMI, " + amiUsername);
     }
 
     // 5. Polling (Rafraichir)
@@ -116,49 +115,57 @@ public class ClientUDP implements Runnable {
         envoyerMessage(monLogin + ", MESSAGE," + dest + "," + corps);
     }
 
+    // Méthode de récupération d'historique de chat
     public void recupererHistoriqueChat(String monLogin, String autreUtilisateur) {
         envoyerMessage(monLogin + ", HISTORIQUE_CHAT," + autreUtilisateur);
     }
 
+    // Méthode pour lister les demandes d'ami
     public void listerDemandesAmi(String monLogin) {
         envoyerMessage(monLogin + ", LISTE_DEMANDES");
     }
 
+    //Méthode pour accepter les demandes d'ami
     public void accepterDemandeAmi(String monLogin, String demandeur) {
         envoyerMessage(monLogin + ", ACCEPTER_AMI," + demandeur);
     }
 
+    //Méthode de refus des demandes d'ami
     public void refuserDemandeAmi(String monLogin, String demandeur) {
         envoyerMessage(monLogin + ", REFUSER_AMI," + demandeur);
     }
 
-    // Dans ClientUDP.java
-
+    //Méthode pour rejoindre un groupe
     public void rejoindreGroupe(String login, String nomGroupe) {
         envoyerMessage(login + ",REJOINDRE_GROUPE," + nomGroupe);
     }
 
+    //Méthode pour lister les groupes
     public void listerMesGroupes(String login) {
         envoyerMessage(login + ",LISTE_GROUPES");
     }
 
+    //Méthode pour lister les membres d'un groupe
     public void listerMembresGroupe(String login, String nomGroupe) {
         envoyerMessage(login + ",LISTE_MEMBRES," + nomGroupe);
     }
 
+    //Méthode pour quitter un groupe
     public void quitterGroupe(String login, String nomGroupe) {
         envoyerMessage(login + ",QUITTER_GROUPE," + nomGroupe);
     }
 
+    //Méthode pour supprimer un groupe
     public void supprimerGroupe(String login, String nomGroupe) {
         envoyerMessage(login + ",SUPPRIMER_GROUPE," + nomGroupe);
     }
 
+    //Méthode d'envoi de message à un groupe
     public void envoyerMessageGroupe(String login, String nomGroupe, String corps) {
         envoyerMessage(login + ",MESSAGE_GROUPE," + nomGroupe + "," + corps);
     }
 
-    // La méthode pour créer un groupe existe déjà
+    // Méthode pour créer un groupe
     public void creerGroupe(String login, String nomGroupe) {
         envoyerMessage(login + ",CREATION_GROUPE," + nomGroupe);
     }
